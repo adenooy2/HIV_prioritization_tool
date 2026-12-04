@@ -4,6 +4,7 @@ data=data %>% filter(Country!="Ghana") %>%
   filter(Scenario %in%c("Scale_up_all","Baseline_annual","Scale_up_all_annual")) %>% mutate(cost_savings=-1*`Cost (difference from baseline)`) %>% 
   select(Country,Scenario,cost_savings)
 
+write.csv(data,"/Users/adenooy/Downloads/summary_DSD_Annual.csv")
 
 ggplot(data,aes(Country, cost_savings,fill=Scenario))+geom_bar(position="dodge",stat="identity")+  scale_y_continuous(labels = scales::label_number())+
   ylab("Cost savings ($)")+
